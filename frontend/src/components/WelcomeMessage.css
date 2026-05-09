@@ -1,0 +1,159 @@
+/* ── Wrapper ─────────────────────────────────────────────── */
+.welcome-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1.5rem;
+  animation: fadeUp 0.8s ease forwards;
+}
+.welcome-wrapper.rtl {
+  direction: rtl;
+}
+
+/* ── Icône / Logo ────────────────────────────────────────── */
+/* WelcomeMessage.css */
+
+/* ── Icône / Logo ────────────────────────────────────────── */
+.welcome-icon {
+  animation: 
+    bounceIn 0.9s ease forwards,
+    float 3s ease-in-out infinite 1s,
+    pulse 2s ease-in-out infinite 1.5s;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+}
+
+.welcome-icon img {
+  display: block;
+}
+
+/* ── Animations supplémentaires ──────────────────────────── */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+@keyframes spinSlow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+  20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+
+@keyframes wobble {
+  0%   { transform: translateX(0%) rotate(0deg); }
+  15%  { transform: translateX(-15%) rotate(-5deg); }
+  30%  { transform: translateX(10%) rotate(3deg); }
+  45%  { transform: translateX(-10%) rotate(-3deg); }
+  60%  { transform: translateX(5%) rotate(2deg); }
+  75%  { transform: translateX(-5%) rotate(-1deg); }
+  100% { transform: translateX(0%) rotate(0deg); }
+} 
+
+/* ── Titre ───────────────────────────────────────────────── */
+.welcome-title {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: fadeUp 0.9s ease forwards 0.2s;
+  font-size: 1.9rem;
+  font-weight: 800;
+  text-align: center;
+  color: #1e3a5f;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.welcome-wave {
+  display: inline-block;
+  animation: wave 1.8s ease-in-out infinite 1.2s;
+  transform-origin: 70% 70%;
+}
+
+/* ── Sous-titre ──────────────────────────────────────────── */
+.welcome-sub {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeUp 0.9s ease forwards 0.45s;
+  font-size: 1rem;
+  color: #4b5563;
+  text-align: center;
+  margin: 0;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── Séparateur ──────────────────────────────────────────── */
+.welcome-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  border-radius: 99px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.65s;
+}
+
+/* ── Tip rotatif ─────────────────────────────────────────── */
+.welcome-tip {
+  font-size: 0.92rem;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  min-height: 2rem;
+}
+.tip-visible  { opacity: 1; transform: translateY(0); }
+.tip-hidden   { opacity: 0; transform: translateY(6px); }
+
+/* ── Tags ────────────────────────────────────────────────── */
+.welcome-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.9s;
+}
+.welcome-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  transition: background 0.2s, color 0.2s;
+}
+.welcome-tag:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.4) translateY(20px); }
+  60%  { transform: scale(1.15) translateY(-6px); }
+  80%  { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-10deg); }
+  40%       { transform: rotate(14deg); }
+  60%       { transform: rotate(-10deg); }
+  80%       { transform: rotate(8deg); }
+}
